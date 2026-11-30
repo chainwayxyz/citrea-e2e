@@ -5,7 +5,7 @@ edition = "2021"
 resolver = "2"
 
 [dependencies]
-alloy-primitives = { version = "0.8.26", default-features = false, features = ["serde"] }
+alloy-primitives = { version = "=1.6.1", default-features = false, features = ["serde"] }
 anyhow = { version = "1.0.95", default-features = false }
 async-trait = { version = "0.1.92" }
 bitcoin = { version = "0.32.102", default-features = false, features = ["serde", "rand"] }
@@ -14,7 +14,7 @@ bollard = { version = "0.19.4" }
 fs2 = { version = "0.4", optional = true }
 futures = { version = "0.3.34", default-features = false }
 hex = { version = "0.4.3", default-features = false, features = ["alloc", "serde"] }
-jsonrpsee = { version = "0.24.11", default-features = false, features = ["http-client"] }
+jsonrpsee = { version = "=0.26.0", default-features = false, features = ["http-client"] }
 nix = { version = "0.29", default-features = false, features = ["signal"] }
 prost = { version = "0.14", default-features = false, features = ["derive", "std"], optional = true }
 rand = { version = "0.8.8", default-features = false, features = ["std_rng", "std"] }
