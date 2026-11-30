@@ -215,7 +215,7 @@ where
                 bail!("Timeout. Latest L2 block is {latest_block:?}");
             }
 
-            sleep(Duration::from_secs(1)).await;
+            sleep(Duration::from_millis(200)).await;
         }
         Ok(())
     }
@@ -236,7 +236,7 @@ where
                 bail!("Timeout. Latest batch prover L1 height is {latest_block}");
             }
 
-            sleep(Duration::from_secs(1)).await;
+            sleep(Duration::from_millis(200)).await;
         }
         Ok(())
     }
@@ -279,8 +279,11 @@ where
             _ => self.client.ledger_get_last_scanned_l1_height().await,
         };
 
-        while response.is_err() && (start.elapsed() < timeout) {
+        while start.elapsed() < timeout {
             response = check().await;
+            if response.is_ok() {
+                break;
+            }
             sleep(Duration::from_millis(500)).await;
         }
         match response {

@@ -73,7 +73,7 @@ impl Client {
                 bail!("Timeout. Latest L2 block is {latest_block:?}");
             }
 
-            sleep(Duration::from_secs(1)).await;
+            sleep(Duration::from_millis(200)).await;
         }
         Ok(())
     }

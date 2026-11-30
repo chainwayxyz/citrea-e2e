@@ -357,7 +357,7 @@ impl BitcoinNodeCluster {
                 return Ok(());
             }
 
-            sleep(Duration::from_secs(1)).await;
+            sleep(Duration::from_millis(200)).await;
         }
         bail!("Nodes failed to sync within the specified timeout")
     }
@@ -514,12 +514,12 @@ where
         match f().await {
             Ok(true) => return Ok(()),
             Ok(false) => {
-                sleep(Duration::from_secs(1)).await;
+                sleep(Duration::from_millis(200)).await;
                 continue;
             }
             Err(e) => {
                 if e.to_string().contains("node not connected") {
-                    sleep(Duration::from_secs(1)).await;
+                    sleep(Duration::from_millis(200)).await;
                     continue;
                 }
                 return Err(e);

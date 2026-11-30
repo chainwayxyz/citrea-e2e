@@ -306,15 +306,7 @@ impl DockerEnv {
     }
 
     async fn ensure_image_exists(&self, image: &str) -> Result<()> {
-        let images = self
-            .docker
-            .list_images(None::<bollard::query_parameters::ListImagesOptions>)
-            .await
-            .context("Failed to list Docker images")?;
-        if images
-            .iter()
-            .any(|img| img.repo_tags.contains(&image.to_string()))
-        {
+        if self.docker.inspect_image(image).await.is_ok() {
             return Ok(());
         }
 
