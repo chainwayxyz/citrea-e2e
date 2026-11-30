@@ -1,6 +1,7 @@
 #[cfg(feature = "clementine")]
 use std::time::{Duration, Instant};
 use std::{
+    collections::VecDeque,
     fs::{self, File},
     future::Future,
     io::{self, BufRead, BufReader},
@@ -132,15 +133,15 @@ pub fn tail_file(path: &Path, lines: usize) -> Result<()> {
     println!("tailing path : {path:?}");
     let file = File::open(path)?;
     let reader = BufReader::new(file);
-    let mut last_lines = Vec::new();
+    let mut last_lines = VecDeque::with_capacity(lines);
 
     for line in reader.lines() {
         let line = line?;
         if last_lines.len() >= lines {
-            last_lines.remove(0);
+            last_lines.pop_front();
         }
 
-        last_lines.push(line);
+        last_lines.push_back(line);
     }
 
     for line in last_lines {
